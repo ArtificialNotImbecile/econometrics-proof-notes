@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.94]{helvet}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor,fancyhdr,titlesec,hyperref}
+\definecolor{navy}{HTML}{15304C}
+\definecolor{teal}{HTML}{006860}
+\definecolor{pale}{HTML}{ECF5F4}
+\definecolor{slate}{HTML}{4D6071}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A basis for moment functions in dynamic panel multinomial logit}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}ECONOMETRICS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{slate}29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Working proof\quad /\quad Awaiting independent review}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{4pt}{8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lspace}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\head}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}#1\end{minipage}}\par\endgroup}
+\newcommand{\src}{\href{https://arxiv.org/abs/2610.17104v2}{Dano, Honor\'e and Weidner (2026, v2)}}
+\begin{document}
+\raggedbottom
+{\LARGE\bfseries\color{navy} A basis for moment functions in dynamic\\[3pt] panel multinomial logit\par}
+{\sffamily\color{teal}A proposed proof of Conjecture 1 in arXiv:2610.17104v2 under general position\par}
+\medskip
+\head{Question.} In a short panel, can we list every conditional moment that eliminates an individual's unobserved preferences? \src{} (DHW) give explicit moments by comparing two orders of generating the choices. Their Conjecture 1 asks whether the list in their equation (24) is independent and exhaustive for generic parameters. We give a sufficient condition, prove both conclusions under it, and check genericity for their specifications (3) and (4) with continuously varying designs.
+
+\section{Model and result}
+Fix the initial choice, covariate path and true parameter. Write $Q\ge2$ for the number of alternatives, $T\ge3$ for the number of periods after the initial choice, $m=T-1$, and $I=[m]$, where $[d]=\{1,\dots,d\}$. Write $u_k=\exp(\alpha_k)>0$ for the fixed effects in levels. Let $w_{0,k}>0$ be the first-period weight and $w_{t,i,k}>0$ the weight of choosing $k$ at time $t+1$ given choice $i$ at time $t$. In DHW notation these are $\exp z_1(k,y_0)$ and $\exp z_{t+1}(k,i)$. Set
+\[
+ L_0(u)=\sum_k w_{0,k}u_k,\qquad L_{t,i}(u)=\sum_k w_{t,i,k}u_k.
+\]
+A path $y\in[Q]^T$ has probability
+\[
+ p_y(u)=\frac{w_{0,y_1}u_{y_1}}{L_0(u)}
+ \prod_{t\in I}\frac{w_{t,y_t,y_{t+1}}u_{y_{t+1}}}{L_{t,y_t}(u)}.
+\]
+Let $\K$ be the space of vectors $h=(h_y)$ satisfying $\sum_y h_y p_y(u)=0$ for every $u>0$. Allowing arbitrary positive $u_1$ is equivalent to setting $u_1=1$ by homogeneity. The dimension here is conditional on the fixed data and parameters above.
+
+\head{General position (GP).} For every selection of $s\le Q$ forms $L_{t,i_t}$ from distinct times, the selected forms are independent. If $s<Q$, their span contains neither a coordinate form $u_k$ nor any unselected $L_{t,i}$, including alternatives at selected times. We exclude $L_0$ from all selections and tests.
+
+\panel{\head{Theorem.} Under GP, the moments in DHW (24), with their stated index restriction, form a basis of $\K$. In particular their count in DHW (25) equals
+\[
+ \boxed{\displaystyle \dim\K=Q^T-\sum_{b=0}^{\min(m,Q-1)}\binom{m}{b}Q^b(Q-b).}
+\]
+The claim concerns linear relations among path probabilities. Parameter identification and statistical efficiency require separate arguments.}
+
+\head{Why the qualification matters.} At $Q=T=3$, GP gives rank $24$ and nullity $3$. If $L_{1,i}=L_{2,i}$ for each $i$, removing the common first denominator and positive path constants gives $u_i u_j u_k/(L_{1,i}L_{1,j})$. Interchanging $i,j$ leaves this unchanged. There are at most $6\cdot3=18$ distinct functions, so the nullity is at least $9$.
+\newpage
+\section{A rank calculation using intersections of hyperplanes}
+Let $\Lspace$ be the $Q$-dimensional space of homogeneous linear forms in $u$. For each subset $B\subseteq I$, let $E_B$ be a direct sum of $Q^{|B|}$ copies of $\Lspace$, one for each assignment $i_B\in[Q]^B$. Write $[i_B;f]$ for a vector supported on that assignment with final form $f$. Define a linear map to rational functions by
+\[
+ F_B[i_B;f]=f(u)\prod_{t\in B}\frac{u_{i_t}}{L_{t,i_t}(u)}.
+ \tag{1}
+\]
+Identify $h$ with a vector of $E_I$ via the invertible diagonal map
+\[
+ Dh=\sum_y d_y h_y [y_I;u_{y_T}],\qquad
+ d_y=w_{0,y_1}\prod_{t\in I} w_{t,y_t,y_{t+1}} .
+\]
+Then $F_I Dh=L_0\sum_y h_y p_y$ and $D\K=\ker F_I$. An identity on $u>0$ is a rational identity because its cleared numerator vanishes on an open set.
+
+\head{Inserting a time.} For $s\notin B$, define $J_s:E_B\to E_{B\cup\{s\}}$ by linear extension of
+\[
+ J_s[i_B;u_k]=[i_B\cup\{s\mapsto k\}; L_{s,k}].
+ \tag{2}
+\]
+Here and below the input space determines the domain of $J_s$. The new denominator cancels, so $F_{B\cup\{s\}}J_s=F_B$. In particular $\operatorname{im}F_B\subseteq\operatorname{im}F_I$.
+
+\head{Choosing independent functions.} For each $B$ of size $b<Q$ and each $i_B$, choose a complement $U_{B,i_B}$ in $\Lspace$ to the span of the $b$ selected denominators. Take (1) for $f$ in a basis of this complement. We claim all these functions, across all $B$ and assignments, are independent. Their number is
+\[
+ R=\sum_{b=0}^{\min(m,Q-1)}\binom mb Q^b(Q-b).
+ \tag{3}
+\]
+In a putative nonzero relation, group terms with identical $(B,i_B)$ into one form $f\in U_{B,i_B}$. Choose a group with $f\ne0$ and largest $b$. Multiply the relation by its $b$ denominators and restrict to their common zero space $V\subset\R^Q$. Each unselected denominator is nonzero as a linear form on $V$ by GP. Thus we may restrict away from the finite union of their zero sets. This argument uses the rational identity, even though $V$ may contain no positive point.
+
+All other groups drop out since each lacks a selected denominator. This leaves $f(u)\prod_{t\in B} u_{i_t}=0$ on $V$. None of the coordinate factors vanishes identically there. Thus $f$ annihilates $V$, so it belongs to the span of the selected forms, contradicting the choice of complement. This proves $\rank F_I\ge R$.
+
+For the reverse inequality, decompose the final form into a complement term and a sum of selected denominators. Each denominator term in (1) cancels one factor, reducing $b$ by one. For $b\ge Q$ the selected forms already span $\Lspace$. Iteration gives $\rank F_I=R$. We still have to show that the \emph{specific} moments in DHW attain the nullity.
+\newpage
+\section{The precise moments in the conjecture}
+\head{Ordered composition.} For an ordered list $\lambda=(a_1,\ldots,a_r)$ of times outside $B$, let $J_{\lambda}=J_{a_r}\cdots J_{a_1}$, so $a_1$ is inserted first. The empty list gives the identity. Let $H_B:E_B\to E_I$ insert all missing times in increasing order. Denote $B\cup\{s\}$ by $B+s$. In particular, for the smallest missing time $a$,
+\[
+ H_B=H_{B+a}J_a. \tag{4}
+\]
+Write $p(B)$ for the length of the initial run $1,2,\ldots,p(B)$ in $B$ and set $c(B)=|B|-p(B)$. The restriction in DHW just before (25) is precisely $c(B)\le Q-2$. Call such a subset eligible.
+
+\head{Correspondence with DHW (24).} Fix an eligible $B$ with at least two missing times. Take $a=\min(I\setminus B)$ and any other missing $s$. Use the two orders
+\[
+ (B^\uparrow,a,s,C^\uparrow,T),\qquad
+ (B^\uparrow,s,a,C^\uparrow,T),
+ \qquad C=I\setminus(B\cup\{a,s\}),
+\]
+where the arrows give increasing order. For each assignment $i_B$ and choice $k$, the two summands in DHW (24) impose $y_B=i_B$, and respectively $y_a=k$ and $y_s=k$. After applying $D$ to the moment, the result is a common positive scalar times
+\[
+ \big(H_{B+a+s}J_sJ_a-H_{B+s}J_s\big)[i_B;u_k].
+ \tag{5}
+\]
+
+To verify this, the path weight for an order $(r_1,\ldots,r_m,T)$ with $r_{m+1}=T$ is
+\[
+ d^{\,r}_y=w_{0,y_{r_1}}\prod_{\ell=1}^m
+ w_{r_\ell,y_{r_\ell},y_{r_{\ell+1}}}.
+\]
+The probability ratio in DHW (16) equals $d^{\,r}_y/d_y$ since denominators and the product of fixed effects cancel. Multiplication by $d_y$ leaves $d^{\,r}_y$. The transitions through the common prefix and into choice $k$ have identical weight in both terms, including $w_{0,k}$ for an empty prefix. That weight is the common scalar. Each remaining transition is exactly the expansion $L_{t,i}=\sum_l w_{t,i,l}u_l$ in (2). The second order inserts all times after $s$ in increasing order because $a$ is smallest.
+
+\head{A reduction rule.} Let $W$ be the span of (5) in $E_I$. The insertion identity gives $W\subseteq\ker F_I$. Modulo $W$, for every eligible proper $B$ and every $s\notin B$,
+\[
+ H_{B+s}J_s\equiv H_B . \tag{6}
+\]
+Here congruence of maps means that their difference takes values in $W$. Use descending induction on $|B|$. For $s=a$ this is (4), covering the case of one missing time. Otherwise $B+a$ remains eligible since $p(B+a)\ge p(B)+1$. The induction hypothesis applied to $B+a$ replaces $H_{B+a+s}J_s$ in (5) by $H_{B+a}$. Now use (4). The basis vectors in (5) run through all of $E_B$, proving (6).
+
+\panel{\head{Example with $T=3$.} For the empty prefix, (5) reduces to
+$(J_2J_1-J_1J_2)[\varnothing;u_k]$. Its two terms assign the starting choice $k$ to different times. Both evaluate to $u_k$ under $F_I$. The calculation on page 2 gives $R=Q^3-Q$, so the $Q$ independent moments proved in DHW Proposition 3 already exhaust $\K$ in this case.}
+\newpage
+\section{Spanning and independence by counting deletions}
+Consider the larger collection
+\[
+ \D=\{B\subseteq I:c(B)\le Q-1\}.
+\]
+It contains $I$ and all sets of size less than $Q$. Draw an edge from $A$ to $B=A+s$ if both lie in $\D$.
+
+\head{Incoming edges.} For a set $B$ of size $b$, its parents in $\D$ are obtained by deleting any one of the last $\min(b,Q)$ elements of its increasing list. Indeed, deleting an element in the initial run leaves exactly the elements after it outside the new initial run. Deleting a later element decreases $c(B)$ by one, and all such elements lie among the last $Q-1$. Hence the number of parents is $d_B=\min(b,Q)$.
+
+\head{Outgoing edges.} For every proper $A$ in $\D$, adding the first missing time preserves membership. Adding any other time increases $c(A)$ by exactly one. Thus eligible proper $A$ have $m-|A|$ children, while other proper $A$ have just one. By (4) and (6), every edge $A\to B=A+s$ therefore satisfies
+\[
+ H_B J_s\equiv H_A\pmod W. \tag{7}
+\]
+Crucially, the extra sets in $\D$ need only the exact equality (4).
+
+\head{Spanning.} Inside the block $[i_B;\Lspace]$ of $E_B$, each incoming edge contributes the line $[i_B;L_{s,i_s}]$ by (2). The $d_B$ lines are independent by GP. Supplement them to a basis with $Q-d_B$ vectors. Take all such supplementary vectors across assignments and denote their span by $\U_B$, so that
+\[
+ E_B=\U_B+\sum_{A\to B}J_{B\setminus A}E_A,
+ \qquad \dim \U_B=(Q-d_B)Q^b ,
+\]
+where a singleton subscript denotes its unique time. Apply $H_B$ and use (7). Repeating with smaller sets, starting at $H_I=\mathrm{id}$, shows that the images $H_B\U_B$, $B\in\D$, span $E_I/W$ after projection. Their total dimension before mapping is $R$ from (3). Since $W\subseteq\ker F_I$ and $\rank F_I=R$, this proves $W=\ker F_I$.
+
+\head{Counting the generators.} Write $e_B=\dim E_B=Q^{|B|+1}$. Each edge contributes its parent's dimension to the incoming dimension of its child. Summing over the same edges in the opposite order gives
+\[
+ R=\sum_{B\in\D} e_B-\sum_{A\to B} e_A
+   =Q^{m+1}-\sum_{\substack{A\subsetneq I\\c(A)\le Q-2}}
+       (m-|A|-1)Q^{|A|+1}. \tag{8}
+\]
+The final sum counts (5) exactly, since a proper eligible $A$ has $m-|A|-1$ nonminimal choices and $e_A$ input basis vectors. Grouping by $j=|A|$ gives DHW (25) by fixing the first $\max(0,j-Q+2)$ indices. Hence precisely $\dim W$ vectors span $W$. They are independent, and invertibility of $D$ and the nonzero factors in (5) give the theorem. \hfill$\square$
+\newpage
+\section{When is general position generic?}
+Each failure in GP is a rank deficiency among a specified list of at most $Q$ linear forms. There are finitely many tests. For unrestricted positive weights the failures lie in a finite union of proper algebraic sets. For a real analytic parameterization on a connected open domain, it suffices to exhibit a nonzero minor for each test at some point of the domain. The witnesses may differ across tests. The exceptional set then has Lebesgue measure zero in the joint design and parameter space.
+
+\head{DHW (3), with at least one freely varying regressor.} Choose $a_i=i$, $b_t=(Q+1)^t$ and $w_{t,i,k}=(a_i b_t)^{k-1}$. These weights satisfy the normalizations with $\gamma_{ki}=(k-1)\log a_i$, $\beta_k=k-1$ and $x_{t+1}=\log b_t$ in one coordinate. The nodes $a_i b_t$ are all distinct. Vandermonde determinants give independence for any list of at most $Q$ such rows. For $s<Q$ nodes $z_1,\ldots,z_s$, the coefficient vector of
+\[
+ X^d\prod_{\ell=1}^s(X-z_\ell),\qquad 0\le d\le Q-1-s,
+\]
+annihilates the selected rows. All coefficients of the unshifted product are nonzero because the roots are positive. Varying $d$ gives a nonzero coefficient at each desired position, proving the coordinate exclusion in GP.
+
+\head{DHW (4), with freely varying alternative-specific regressors.} Here $w_{t,i,k}=b_{t,k}g_k^{\mathbf 1\{k=i\}}$. Set each $g_k=2$ and the common slope to one. At any time with a single selected row, the vector of positive $b_{t,k}$ can realize any positive row. If the extra test row is at a selected time, the two distinct rows there are independent since their entrywise ratios differ. Fix these two first. In a coordinate test start with that coordinate instead. Complete the list using positive vectors from the remaining times, each outside the preceding proper span. This verifies each required test.
+
+\head{Limits.} A restricted design can force coincident denominators, for example with constant covariates and time-invariant transitions. The theorem makes no genericity assertion on such a support. It also makes no assertion about priority.
+
+\head{Finite checks.} The accompanying \texttt{check.py} evaluates the original likelihood and the two path orders directly. The ranks below are exact modulo $1{,}000{,}003$ for integer weights from DHW (3). They check the indexing independently of the reduction argument. The general proof is on pages 1--4.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$(Q,T)$ & $(2,7)$ & $(3,3)$ & $(3,4)$ & $(3,5)$ & $(3,6)$ & $(4,3)$ & $(4,4)$ & $(4,5)$ & $(5,4)$\\
+\midrule
+DHW (24) &114&3&33&162&606&4&56&524&85\\
+Likelihood &14&24&48&81&123&60&200&500&540\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small \head{Source.} Kevin Dano, Bo E. Honor\'e and Martin Weidner, \href{https://arxiv.org/pdf/2610.17104v2}{\emph{Dynamic Panel Multinomial Logit Models}}, arXiv:2610.17104v2, 20 December 2026. See equations (3)--(9), (13), (16), (24)--(25), footnote 5, Conjecture 1 and Appendix C.}
+\end{document}

@@ -1,0 +1,17 @@
+Formula (25) agrees for 1600 pairs. Matrix tests modulo 1000003.
+ Q  T  paths samples  rank(24)  rank(likeli.)  orthogonal
+ 2  7    128      18       114            14  yes
+ 3  3     27      28         3            24  yes
+ 3  4     81      52        33            48  yes
+ 3  5    243      85       162            81  yes
+ 3  6    729     127       606           123  yes
+ 4  3     64      64         4            60  yes
+ 4  4    256     204        56           200  yes
+ 4  5   1024     504       524           500  yes
+ 5  4    625     544        85           540  yes
+Additional checks of equation (4):
+ 3  3     27      28         3            24  yes
+ 3  5    243      85       162            81  yes
+ 4  4    256     204        56           200  yes
+ 5  4    625     544        85           540  yes
+Constant transition example, Q=T=3. Sampled likelihood rank 18, upper bound 18.
