@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\definecolor{ink}{HTML}{16394B}
+\definecolor{teal}{HTML}{05635F}
+\definecolor{soft}{HTML}{466371}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdftitle={Which binary panels identify a slope in three periods?},
+pdfauthor={Econometrics proof notes},pdfsubject={Identification in static binary panels}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{soft}ECONOMETRICS PROOF NOTES}
+\rhead{\small\color{soft}Three-period identification}
+\lfoot{\footnotesize\color{soft}Research note \enspace / \enspace Lean 4 companion}
+\rfoot{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{6.2pt plus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.095}
+\newcommand{\sect}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{p#1}%
+{\color{teal}\large\bfseries #1\hspace{0.75em}}{\LARGE\bfseries\color{ink}#2}\par\vspace{3pt}}
+\newcommand{\hd}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{G}
+\newcommand{\RR}{R_{p,q}}
+\newcommand{\eqdef}{\mathrel{:=}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\te}[1]{\texttt{\small #1}}
+\newcommand{\tagline}[1]{\par\vfill{\footnotesize\color{soft}\textsc{Lean}\quad \texttt{#1}}\par}
+\begin{document}
+\phantomsection\pdfbookmark[1]{The classification}{p1}
+{\color{teal}\small\bfseries STATIC BINARY CHOICE \enspace / \enspace IDENTIFICATION}\par
+\vspace{4pt}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Which binary panels identify\\a slope in three periods?\par}
+\vspace{5pt}
+{\large A classification for links with exponential odds tails}\par
+\vspace{6pt}
+\hd{Abstract}Consider a known link, one fixed scalar covariate path and an arbitrary distribution of intercepts. We characterize when the joint law of three binary outcomes determines the slope globally. Within a class defined by two tail equivalents, every nonlogistic solution is a translated and scaled ratio of exponential differences. Every triple of distinct covariates works for these solutions. A repeated site always fails. No smoothness of the original link is required.
+
+\hd{Experiment}Let $F\colon\R\to(0,1)$ be continuous and strictly increasing with endpoint limits $0,1$. Conditional on an intercept $a$, outcomes are independent, with probabilities $F(a+bX_i)$. For $y\in\{0,1\}^T$ and a Borel probability $\mu$ on $\R$, write
+\[
+ P_{X,b,\mu}(y)=\int\prod_{i=0}^{T-1} F(a+bX_i)^{y_i}
+                 [1-F(a+bX_i)]^{1-y_i}\,d\mu(a).
+\]
+A fixed $X$ \emph{identifies} if equality $P_{X,b,\mu}=P_{X,c,\nu}$ implies $b=c$ for all $b,c\in\R$ and all $\mu,\nu$. The two intercept laws can differ. Define $T_{\min}$ by minimizing over all fixed designs, with value $\infty$ if none identifies.
+
+\hd{Tail assumption}For $G=F/(1-F)$ suppose $p,q,A,H>0$ and
+\begin{equation}
+ G(z)\sim A e^{pz}\quad(z\to-\infty),\qquad
+ G(z)\sim H e^{qz}\quad(z\to+\infty).
+ \label{ends}
+\end{equation}
+Define $R_{p,q}(z)=(e^{qz}-1)/(1-e^{-pz})$ off zero, with $R_{p,q}(0)=q/p$.
+
+\hd{Theorem 1}Under \eqref{ends}, a three-period path identifies exactly in the first two rows below, subject to the indicated design condition.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Odds & Required distinct $X_i$ & $T_{\min}$\\ \midrule
+$G(z)=C e^{kz}$ & At least two & $2$\\
+$G(z)=C R_{p,q}(z-t)$,\quad $p\ne q$ & All three & $3$\\
+Every other link satisfying \eqref{ends} & No triple works & $\ge 4$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here $C,k>0$ and $t\in\R$. The second row exists for every pair of unequal positive real rates. Equal rates permit only the first row to identify in three periods. The last row is a lower bound and allows $T_{\min}=\infty$.
+\tagline{Classification.three\_period\_iff\quad minimum\_three\_iff\quad no\_short\_design}
+
+\sect{2}{What the classification decides}
+\hd{A direct test}The tail parameters determine the only candidate in the second row. Indeed, its leading coefficients are $A=C e^{-pt}$ and $H=C e^{-qt}$. For $p\ne q$ this forces
+\[
+ t=\frac{\log(A/H)}{q-p},\qquad C=A e^{pt}.
+\]
+Check the identity for every $z$, including the value $Cq/p$ at $t$. Agreement in the tails alone cannot establish identification. For example, $e^z+e^{2z}+e^{3z}$ and $e^z+2e^{2z}+e^{3z}$ have identical leading tails. Only the first works at three dates. With that link the unevenly spaced design $(0,1,4)$ already suffices.
+
+\hd{Corollary 2, finite sums}Suppose a known link has odds
+\[
+ G(z)=\sum_{j=1}^{m}a_j e^{r_j z},\qquad
+ 0<r_1<\cdots<r_m,\qquad a_j\ne0,\quad m\ge2.
+\]
+A fixed triple identifies exactly when its sites are distinct and, for every $j$,
+\begin{equation}
+ r_j=j r_1,\qquad a_j=a_1(a_2/a_1)^{j-1},\qquad a_j>0.
+ \label{chain}
+\end{equation}
+Thus three periods can suffice even with arbitrarily many modes. A negative interior coefficient rules out three periods whenever the sum defines a valid link. Section 9 gives the proof and the general $2m$ upper bound.
+
+\hd{Beyond finite sums}Take $p=1$, $q=\sqrt2$ and $C=1$, $t=0$. The odds $\RR$ cannot be a finite exponential sum with positive frequencies. Such a sum would have extreme rates $1,\sqrt2$, whereas \eqref{chain} requires an integer ratio. The reflected odds $1/G(-z)$ cannot be such a sum either, since its left rate is larger than its right rate. The same argument works for $q/p>1$ nonintegral. With $q/p=m$ integral, $\RR(z)=\sum_{j=1}^m e^{jpz}$.
+
+\hd{Relation to earlier results}Chamberlain (2010) studies identification and information in binary panels. Davezies, D'Haultf\oe uille and Mugnier (2023, DDM) construct conditional moments using finite sums for the odds or reflected odds. Their working paper asks whether further distributions can yield point identification. The preceding example gives one such family in the known-link experiment. Our criterion uses the full path law and recovers the scalar slope in levels. DDM also study unknown weights, relative effects, covariate support and efficiency. Our result concerns a single path with a known link. Their moment restrictions need not exhaust the information in that path law.
+
+\hd{Scope}The theorem classifies links under \eqref{ends}. It does not characterize every error distribution or identify an unknown link jointly with the slope. No sampling distribution, efficiency bound or uniform strength of identification follows from the result.
+\tagline{Examples.sharp\_family\quad FiniteClassification.signed\_three\quad signed\_minimum}
+
+\sect{3}{An observable separating contrast}
+\hd{Shape and existence}Put $E(x)=(e^x-1)/x$ and $B(x)=x/(1-e^{-x})$, both continued at zero by $1$. Then $\RR(z)=(q/p)E(qz)B(pz)$. The integral $E(x)=\int_0^1 e^{sx}\,ds$ proves strict increase and convexity. For $B$, the signs of the derivatives off zero follow from
+\[
+ B'(x)=\frac{e^x(e^x-1-x)}{(e^x-1)^2},\qquad
+ B''(x)=\frac{e^x[(x-2)e^x+x+2]}{(e^x-1)^3}.
+\]
+The bracket vanishes at zero and has derivative $(x-1)e^x+1\ge0$. Continuity fills the removable point. Positive nondecreasing convex factors have a convex product. Thus $\RR$ is positive, strictly increasing and convex. Its reciprocal $R_{q,p}(-z)$ is also convex. The two equivalents follow from the formula. Consequently $G/(1+G)$ is a valid link for every stated $C,t,p,q$.
+
+\hd{Pairwise comparison}For two slopes it suffices first to consider $0\le c<b$. Relabel the observations so $Z_i=-X_i$ satisfy $Z_0<Z_1<Z_2$. For triples of values $U,V$, put
+\[
+ D(U,V)=(U_2-U_1)(V_1-V_0)-(U_1-U_0)(V_2-V_1).
+\]
+At the candidate $b$ set $r_i=e^{(p+q)bZ_i}$, $s_i=e^{qbZ_i}$. For cyclic $(i,j,k)$ of $(0,1,2)$, weight the cell with just success $i$ by $C r_i(s_j-s_k)$, and that with just failure $i$ by $r_j s_k-r_k s_j$. Use zero on the constant paths.
+
+\hd{Sign}At actual slope $c$ and intercept $a$, put $g_i=\RR(a-cZ_i-t)$. Dividing the conditional contrast by the positive all-failure probability gives $-C^2D(rg,s(1+g))$, by expansion. The identities
+\[
+ \RR(u)=e^{(p+q)u}\RR(-u),\qquad 1+\RR(u)=e^{qu}(1+\RR(-u))
+\]
+reduce the determinant, up to positive factors, to $D(PQf,Q(1+f))$ evaluated at the three sites, where $P=e^{p(b-c)Z}$, $Q=e^{q(b-c)Z}$, $f=\RR(t-a+cZ)$. It vanishes at $c=b$.
+
+For $c<b$, use $D(UV,V)=V_0V_1V_2D(U,-1/V)$ and split the second argument into $Q$ and $Qf$. The two terms have pairs $(U,1/V)=(Pf,1/Q),(P,1/(Qf))$. In both pairs the first function is strictly increasing and convex, the second strictly decreasing and convex, with at least one strictly convex. Here $1/(Qf)$ is the product of positive decreasing convex factors. Comparing adjacent secant slopes gives $D(U,-1/V)>0$. The contrast is therefore strictly negative at $c$ for every intercept and remains so after integration.
+
+For two nonpositive slopes negate the design and both slopes. Opposite signs reverse the order of two single-success probabilities, since their conditional difference is the all-failure probability times an odds difference. These arguments cover all real slopes.
+\tagline{Secant\quad Ratio\quad Chords.split\_sign\quad TailScore\quad AllSites.Shape.all\_sites}
+
+\sect{4}{What identification forces}
+\hd{Weak separation}Write $P_b(a)$ for the conditional cell vector. Retain all mixed histories, using one representative per equality forced by identical covariates. For $b\ne c$, identification implies a nonzero linear functional $w$ on these mixed coordinates with
+\begin{equation}
+ w\cdot P_b(a)\le0\le w\cdot P_c(a')\qquad\text{for all }a,a'.
+ \label{weak}
+\end{equation}
+To see this, first include the all-success coordinate. Equality of these projections determines equality of the full law by duplication and adding up. Hence the two convex hulls are disjoint, since each finite convex combination is generated by an atomic intercept law. Finite-dimensional weak separation supplies a nonzero normal. The closures share the zero vector and the all-success vertex by sending the intercept to either end. The separating level and the all-success coefficient must both vanish. No strict separation of closed hulls is needed.
+
+\hd{A limiting normal}In \eqref{weak}, take $c=b+\epsilon$ with $\epsilon\downarrow0$. Normalize to unit norm, pass to a convergent subsequence and use continuity at each fixed $a$. The limiting vector satisfies
+\begin{equation}
+ \|w\|=1,\qquad w\cdot P_b(a)=0\quad\text{for every }a.
+ \label{tangent}
+\end{equation}
+If a differentiable vector $g(s)$ inherits the sign of any weak inequality holding on all $P_s(a)$, then $w\cdot g'(b)\ge0$. Indeed the prelimit normal applied to $g(b+\epsilon)-g(b)$ is nonnegative. Divide by $\epsilon$ before taking limits. The statement applies to positive rescalings and pointwise limits of the cell vectors. It does not require differentiability of $F$.
+
+\hd{Odds coordinates}For three periods, divide by the all-failure probability. With $G_i=G(a+bX_i)$, equation \eqref{tangent} becomes
+\begin{equation}
+ \sum_i\alpha_i G_i+\sum_i\beta_i G_jG_k=0,
+ \qquad \{j,k\}=\{0,1,2\}\setminus\{i\}.
+ \label{six}
+\end{equation}
+Each term corresponds to a single success or a single failure. With $X_0=X_1$ take $\alpha_1=\beta_1=0$ by using representatives. If all sites coincide, a change in intercept absorbs any slope change.
+
+\hd{Two dates}At two distinct sites the same reasoning gives a nonzero relation between $G(a)$ and $G(a+h)$ for every shift $h$, since slopes can generate every real shift after recentering. Thus $G(a+h)G(0)=G(a)G(h)$. Continuity and strict increase make $\log(G/G(0))$ linear with positive slope. Conversely logit identifies from the ratio of the two mixed cells, which is constant in $a$ at any fixed slope. In any longer path the same comparison uses the corresponding two-date marginal. A single date cannot identify.
+\tagline{SeparationTest.mixed\_separator\quad tangent\quad Two.two\_iff\quad Classification.logit\_design}
+
+\sect{5}{Sending the sites apart}
+\hd{Coordinates}Assume identification. Start with distinct sites and translate the middle one to zero, giving $(x,0,y)$ with $x<0<y$. A common translation only changes the intercept. At slope $s$, the two tail limits of \eqref{six} yield
+\begin{equation}
+ \sum_i\alpha_i e^{pX_i s}=0,\qquad
+ \sum_i\beta_i e^{-qX_i s}=0 .
+ \label{edge}
+\end{equation}
+The first comes from dividing by $A e^{pa}$ at $-\infty$. For the second first divide by $G_0G_1G_2$ and then by $H^{-1}e^{-qa}$ at $+\infty$. Both vectors inherit signs, so their derivatives in $s$, paired with the respective coefficients held fixed, are nonnegative.
+
+Suppose $p\le q$. Put $U=e^{pxs}$, $V=e^{qys}$. Rescale the six coefficients to
+\[
+ (a_0,a_1,a_2,b_0,b_1,b_2)
+  \ \propto\ (\alpha_0 U,\alpha_1,\alpha_2 V,\beta_0 V,\beta_1 UV,\beta_2 U)
+\]
+using a positive factor that gives unit norm. The rescaled identity has odds vector
+\[
+  \big(G(z+xs)/U,\ G(z),\ G(z+ys)/V\big).
+\]
+With $J=e^{(p-q)ys}$ and $K=e^{(q-p)xs}$, equations \eqref{edge} and the derivative signs give
+\begin{equation}
+\begin{aligned}
+ a_0+a_1+Ja_2&=0, & b_0+K(b_1+b_2)&=0,\\
+ x a_0+yJa_2&\ge0, & x(b_1+b_2)-yb_2&\ge0 .
+\end{aligned}\label{frame}
+\end{equation}
+The last inequality uses the second equality in the first line. Take a convergent subsequence along $s\to+\infty$ and reuse the letters for the limits. The limiting norm is one. At every fixed $z$ the new odds converge to $(P,G,Q)$, where $P=Ae^{pz}$, $Q=He^{qz}$ and $G=G(z)$. Hence
+\begin{equation}
+ a_0P+a_1G+a_2Q+b_0GQ+b_1PQ+b_2PG=0 .
+ \label{center}
+\end{equation}
+The subsequence concerns only the six coefficients, so the identity holds simultaneously for every $z$.
+
+\hd{Repeated sites when $p<q$}Reorder to put the repeated site first. Choose slopes giving shifts $(0,0,-s)$ and rescale only the last odds by dividing by $e^{-ps}$. Using four representatives and again normalizing the coefficients yields in the limit
+\[
+ a_0G+a_2P+b_0GP+b_2G^2=0.
+\]
+At $+\infty$ we have $P/G\to0$ and $P,G\to\infty$. Divide successively by $G^2,GP,G$, deleting each vanishing coefficient. This gives $b_2=b_0=a_0=0$, then $a_2=0$, contradicting unit norm.
+\tagline{EdgeTests.edge\_sign\quad Scale.frame\quad Bridge.subseq\quad RepeatSite.repeat\_fails}
+
+\sect{6}{Equal rates and the limiting identity}
+\hd{Equal rates}Let $p=q$. Write $R(z)=G(z)e^{-pz}$ with limits $A,H$. Suppose $R$ is nonconstant. For the rescaled coefficients before the limit set $R_i=R(z+X_i s)$. Dividing the rescaled identity by $e^{pz}$ gives
+\begin{equation}
+ \sum_i a_i R_i+e^{pz}\sum_i b_i R_jR_k=0 .
+ \label{align}
+\end{equation}
+Take $z=t-ys$. The last site stays at $t$, the other two go to $-\infty$, and only the linear terms survive. Thus $(a_0+a_1)A+a_2R(t)=0$ for every $t$, giving $a_2=0$ and $a_0=-a_1$. Next take $z=t-xs$ and divide \eqref{align} by $e^{pz}$. We obtain $b_0H^2+(b_1+b_2)H R(t)=0$, so $b_0=0$ and $b_2=-b_1$.
+
+By \eqref{frame}, $c=a_1\ge0$ and $d=A b_1\ge0$. At a fixed $z$, \eqref{align} becomes
+\[
+ c(R(z)-A)=d e^{pz}(R(z)-H).
+\]
+The constants cannot both vanish. If just one vanishes, $R$ is constant. Otherwise evaluate at $d e^{pz}=c$ to get $A=H$, and then continuity forces $R=A$ everywhere. Each case contradicts nonconstancy.
+
+For a repeated site, use shifts $(0,0,s)$, the same scaling and $a_1=b_1=0$. Keeping the last site fixed gives $a_0=a_2=0$. At fixed $z$ the remaining identity is $b_0 H+b_2R(z)=0$ after division by $e^{pz}R(z)$. This again violates unit norm. Thus equal rates allow only logit.
+
+\hd{Unequal rates}Now let $p<q$. In \eqref{frame} both $J,K$ tend to zero. Consequently $a_0=-a_1$, $b_0=0$ and $a_1\ge0$. Dividing \eqref{center} by $PQ$ at $+\infty$ gives $b_1+b_2=0$, hence $b_1\ge0$. Put $u=a_1$, $v=a_2$, $d=b_1$. The limiting identity is
+\begin{equation}
+ \boxed{\ (u-dP)(G-Q)=uP-(u+v)Q,\qquad u,d\ge0,\quad (u,v,d)\ne0.\ }
+ \label{bridge}
+\end{equation}
+One additional implication will matter. If every original relation \eqref{six} at the centered sites satisfies $\sum_i\alpha_i e^{qX_i s}=0$ for every $s$, its rescaled form is $Ka_0+a_1+a_2=0$. Passing to the same limit then forces $u+v=0$.
+
+\hd{Reverse order}For $p>q$ use the link $1-F(-z)$. Its odds are $1/G(-z)$, the rates are exchanged, and complementing the outcomes negates both slope and intercept. Reflection preserves the experiment because the intercept law is unrestricted. The identity $1/\RR(-z)=R_{q,p}(z)$ converts the conclusion back.
+\tagline{Align.move\_down\quad move\_up\quad Equal.equal\_logistic\quad Bridge.bridge\quad TailMain.reverse\_id}
+
+\sect{7}{Reducing the candidate family}
+\hd{A two-mode lemma}For $G(z)=A e^{pz}+H e^{qz}$ with $0<p<q$, $A,H>0$, identification at distinct sites requires $q=2p$. To prove it assume $q\ne 2p$, translate the sites to $(0,x,y)$ with $0<x<y$, and take the tangent normal at slope one. Write $s=e^{(q-p)x}$, $r=e^{(q-p)y}$. Absorb $1,e^{px},e^{py}$ into the three single coefficients and $e^{p(x+y)},e^{py},e^{px}$ into the three pair coefficients. Call the results $(a,l,m,d,e,f)$.
+
+The five exponentials of rates $p,q,2p,p+q,2q$ in \eqref{six} are linearly independent. Matching their coefficients yields
+\[
+ \begin{aligned}
+ a+l+m&=a+sl+rm=0,\\
+ d+e+f&=(s+r)d+(1+r)e+(1+s)f=sr d+r e+s f=0 .
+ \end{aligned}
+\]
+The last three equations imply $d=e=f=0$ since $1<s<r$. Apply the derivative sign from Section 4 to the mixed vector divided by the all-failure probability, keeping the original normal fixed. The remaining inequality is
+\[
+ pP(xl+ym)+qQ(xsl+yrm)\ge0 .
+\]
+Both parentheses are nonnegative since $Q/P$ spans $(0,\infty)$. Substituting $m=-(s-1)l/(r-1)$ yields $l=0$. Indeed $x(r-1)>y(s-1)$ and $xs(r-1)<yr(s-1)$ by strict convexity of the exponential with either sign of its argument. This leaves the zero normal, a contradiction.
+
+\hd{Zero coefficients in \eqref{bridge}}If $d=0$ then $u>0$, and division by $Q$ at $+\infty$ gives $u+v=0$. Thus $G=P+Q$. If $u=0$ then $d>0$ and $G=Q+(vH/(dA))e^{(q-p)z}$. Here $v\ne0$, and the slower term must be positive at $-\infty$. In both cases the lemma requires $q=2p$. The two-mode sum then has the required form since $R_{p,2p}(z)=e^{pz}+e^{2pz}$.
+
+\hd{A removable singularity}Let $u,d>0$ and take $t$ with $dP(t)=u$. Evaluating \eqref{bridge} at $t$ gives
+\[
+ uP(t)=(u+v)Q(t),\qquad u+v>0.
+\]
+For $q=2p$ this implies $dP^2=(u+v)Q$ identically, so $G=P+Q$ off $t$ and by continuity everywhere. If $v=0$, then $P(t)=Q(t)=C$. Substitute $P(z)=Ce^{p(z-t)}$, $Q(z)=Ce^{q(z-t)}$ into \eqref{bridge} to get $G(z)=C\RR(z-t)$ off $t$, then extend continuously. We are left to exclude $v\ne0$, $q\ne2p$.
+\tagline{DuoSharp.three\_iff\quad Recover\quad Classify.at\_pole\quad double\quad pure}
+
+\sect{8}{Excluding all remaining coefficients}
+\hd{Reading a tail coefficient}At fixed shifts $h_i=sX_i$ put $M(r)=\sum_i\alpha_i e^{rh_i}$ and $N(r)=\sum_i\beta_i e^{rh_i}$. If $G$ has a finite expansion at $-\infty$, every nonzero term of rate below $2p$ in that expansion forces a root of $M$. Indeed subtract previously cancelled linear terms in \eqref{six} and divide by the next exponential. The pair products vanish at this scale. The same argument applies at $+\infty$ to $I=1/G$ with $N$, using all terms of rates above $-2q$, since division by $G_0G_1G_2$ interchanges singles and pairs.
+
+These finite expansions are consequences of \eqref{bridge}. They impose no extra regularity on $F$. At distinct shifts a nonzero sum of three exponentials has at most two distinct real roots. Factor out the lowest exponential and apply Rolle's theorem twice to the two successive intervals between three putative roots. The derivative has at most one zero unless it is identically zero.
+
+\hd{Case $p<q<2p$}Rearrange the identity as
+\[
+ (u-dP)(G-P)=dP^2-vQ-dPQ .
+\]
+At $-\infty$ this gives $G=P-(v/u)Q+o(Q)$. Since $v\ne0$, every relation has $M(q)=0$. Section 6 now gives $u+v=0$, contradicting $u+v>0$.
+
+\hd{Case $q>2p$}Fix slope one and distinct sites. Write $\epsilon=e^{-pz}$, $\delta=e^{-qz}$, so $\delta=o(\epsilon^2)$ at $+\infty$. Algebra gives
+\[
+ I\,(dAH+vH\epsilon-uA\delta)=\delta(dA-u\epsilon).
+\]
+With a denominator tending to $dAH>0$, division yields
+\[
+ I=\delta\big[H^{-1}+c\epsilon+k\epsilon^2+o(\epsilon^2)\big],
+ \qquad c=-\frac{u+v}{dAH},\qquad k=-\frac{cv}{dA}.
+\]
+Both $c$ and $k$ are nonzero. Thus $N$ vanishes at $-q,-q-p,-q-2p$, all strictly above $-2q$. The three-root argument forces every $\beta_i=0$.
+
+Only the singles remain. The leading equivalents give $M(p)=M(q)=0$. Finally \eqref{bridge} gives
+\[
+ G-Q\sim \frac{(u+v)H}{dA}e^{(q-p)z}\qquad (z\to+\infty).
+\]
+Subtract the cancelled $Q$ terms to obtain $M(q-p)=0$. The rates $p,q-p,q$ are distinct, so every $\alpha_i=0$ as well. This contradicts the unit normal. Together with the preceding cases, the contrast and the two-date argument, this proves Theorem 1.
+\tagline{ThreeRoots.tri\_zero\quad TailRoots.next\_root\quad Slow\quad Fast\quad FastRoots.fast\_exclude}
+
+\sect{9}{Finite exponential odds}
+\hd{Proof of Corollary 2}The leading coefficients $a_1,a_m$ are positive, since the odds are positive and these coefficients are nonzero. The extreme frequencies give $p=r_1$, $q=r_m$. If a triple identifies, Theorem 1 supplies $C,t$ with
+\begin{equation}
+ \left(\sum_{j=1}^m w_j e^{r_j z}\right)(1-e^{-pz})
+     =C(e^{qz}-1),\qquad w_j=a_j e^{r_jt}.
+ \label{peel}
+\end{equation}
+The top rate on the left is $r_m$ with coefficient $w_m$. Comparing leading terms at $+\infty$ gives $w_m=C$. Subtract this last summand including the factor $1-e^{-pz}$. The right side becomes $C(e^{(q-p)z}-1)$. At every subsequent step with at least one term left, the left side has a strictly positive top rate with nonzero coefficient. Consequently the exponent on the right must also be positive, equal to the new top rate, with the same coefficient $C$.
+
+After $m$ removals the identity reads $0=C(e^{(q-mp)z}-1)$, so $q=mp$. We have $r_j=jp$ and $a_j=C e^{-jpt}$ for all $j$, which is precisely \eqref{chain}. Conversely, given \eqref{chain}, take $t=-\log(a_2/a_1)/p$ and $C=a_1e^{pt}$. Telescoping proves \eqref{peel}, and continuity recovers $C\RR$ at the removable point. Theorem 1 gives identification at every distinct triple. This proves the corollary.
+
+\hd{How much remains when three fail}With $m$ terms the design $X_i=i$, $0\le i<2m$, always identifies. At slope $b$ the single-success probabilities are the first $2m$ moments of the finite signed measure
+\[
+ \sum_{j=1}^m a_j\left(\int P_b(a;\mathbf0)\, e^{r_j a}\,d\mu(a)\right)
+              \delta_{\exp(r_j b)} ,
+\]
+where $P_b(a;\mathbf0)$ is conditional all-failure probability. Each integral is positive and finite. For $a\le0$ the integrand is bounded by one. At $+\infty$ even the first failure factor alone bounds its growth by the top-rate tail.
+
+Two such measures giving the same $2m$ moments coincide by polynomial interpolation on their combined support of at most $2m$ points. For $b\ne0$ every node survives and the largest frequency produces the node farthest from one in absolute log distance, recovering $b$ including its sign. At $b=0$ the sole node is one with positive combined weight. Hence outside \eqref{chain} we obtain $4\le T_{\min}\le 2m$, with equality of the bounds for $m=2$. This leaves a genuine minimum-period question when $m\ge3$.
+
+\hd{A four-period example}For $G(z)=e^z+e^{3z}$ the upper and lower bounds both give four. For $G(z)=e^z+e^{2z}+e^{3z}$ a distinct triple works. The number of nonzero terms alone cannot determine the required length.
+\tagline{Peel.peel\quad telescope\quad FiniteClassification\quad Single.Spectrum.sufficient}
+
+\sect{10}{Recovering the slope from path probabilities}
+\hd{A population formula}Order the single-success cells against the covariates. The direction of their ordering reveals the sign by Section 3. If all agree, the slope is zero. Otherwise orient the design by replacing $X$ with $-X$ when the sign is negative. Set $Z$ equal to minus the oriented design and relabel the probabilities so that $Z_0<Z_1<Z_2$. Write $P_i^+$ and $P_i^-$ for the probabilities of just success $i$ and just failure $i$.
+
+For the second row of Theorem 1 and candidate $b$, compute $r_i=e^{(p+q)bZ_i}$, $s_i=e^{qbZ_i}$ as in Section 3 and form the observable function
+\[
+ m(b)=\sum_{(i,j,k)\ {\rm cyclic}}
+ \left[C r_i(s_j-s_k)P_i^+ +(r_js_k-r_ks_j)P_i^-\right].
+\]
+If the true slope in the original design is $\theta$, the sign calculation gives
+\[
+ m(|\theta|)=0,\qquad m(b)<0\quad(b>|\theta|).
+ \qquad\text{Thus}\qquad |\theta|=\max\{b\ge0:m(b)=0\}.
+\]
+Taking the greatest root matters. In fact $m(0)=0$ for every input law. This formula concerns exact population probabilities. Substituting sample frequencies can change the root set and would require a separate statistical analysis.
+
+\hd{Exact example}Take $p=2$, $q=3$, $C=1$, $t=0$, $Z=(0,1,3)$, and $|\theta|=\log 2$ in the oriented experiment. Give $a=0$ and $a=\log 2$ equal mass. The eight cells below have common denominator $15\,962\,210$.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+000&001&010&011&100&101&110&111\\ \midrule
+2\,722\,944&57\,570&1\,144\,512&39\,781&6\,355\,456&235\,392&5\,123\,328&283\,227\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The score vanishes at $0$ and $\log 2$. At $2\log 2$ it is $-97\,728\,571\,465\,728/257\,455$. The script \te{check.py} computes the probabilities directly and checks the score with rational arithmetic. The proof excludes \emph{all} larger candidates.
+
+\hd{Verification}The Lean sources formalize the probability model, classification, shape construction, greatest-root result, and finite-sum criterion. Page footers identify relevant files and declarations. The project README gives the exact statements and build commands. The exposition and code were prepared with AI assistance. The results have not undergone peer review. No claim of priority is made.
+
+\hd{References}Chamberlain, G. (2010). \href{https://doi.org/10.3982/ECTA8419}{Binary response models for panel data: Identification and information}. \emph{Econometrica} 78, 159--168.
+
+Davezies, L., X. D'Haultf\oe uille and M. Mugnier (2023). \href{https://doi.org/10.3982/QE1991}{Fixed-effects binary choice models with three or more periods}. \emph{Quantitative Economics} 14, 1105--1132. See also \href{https://arxiv.org/abs/2009.08108}{arXiv:2009.08108}, Assumption 2 and the conclusion.
+\tagline{Inversion.Shape.greatest\_zero\quad AllSites.odds\_order}
+\end{document}

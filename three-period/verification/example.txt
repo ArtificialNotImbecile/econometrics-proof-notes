@@ -1,0 +1,13 @@
+2400 exact path laws checked, with 4800 strict score comparisons.
+Example probabilities in binary order from 000 through 111
+000 1361472/7981105
+001 5757/1596221
+010 572256/7981105
+011 39781/15962210
+100 3177728/7981105
+101 117696/7981105
+110 2561664/7981105
+111 283227/15962210
+Score at 0 log(2) = 0
+Score at 1 log(2) = 0
+Score at 2 log(2) = -97728571465728/257455
